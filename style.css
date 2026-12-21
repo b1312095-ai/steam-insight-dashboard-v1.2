@@ -174,3 +174,9 @@ button.top-tag:hover{background:#e4edf5;color:#315b7f}
 .detail-loading{display:flex;flex-direction:column;justify-content:center;min-height:180px}
 .detail-loading p{color:#718399;font-size:12px}
 @media(max-width:700px){.search-result-image{width:92px;flex-basis:92px;height:52px}.report-panel{padding:22px 16px}.report-panel h2{font-size:19px}.report-stats{gap:6px}.report-stats>div{padding:10px 8px}.report-stats b{font-size:18px}.report-topics{grid-template-columns:1fr}.report-footer{align-items:flex-start;flex-direction:column}}
+
+/* Make every high-reputation ranking row an obvious, reliable click target */
+.table-wrap tbody tr.clickable-game-row{cursor:pointer}
+.table-wrap tbody tr.clickable-game-row:hover{background:#edf5fb}
+.game-name-link{display:inline-block;position:relative;z-index:1;min-height:28px;padding:4px 2px;font-weight:700;color:#165d96}
+.game-name-link:focus-visible{outline:2px solid #4b91c8;outline-offset:3px;border-radius:3px}
