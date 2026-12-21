@@ -130,7 +130,8 @@ const chart = (title, rows, options = {}) => {
     hint: options.hint || '依目前篩選條件統計',
     labels: type === 'scatter' ? rows.map((_, index) => String(index + 1)) : rows.map((item) => String(item.label)),
     values: type === 'scatter' ? rows.map((item) => item.y) : rows.map((item) => item.value),
-    points: type === 'scatter' ? rows.map((item) => [item.x, item.y]) : undefined
+    points: type === 'scatter' ? rows.map((item) => [item.x, item.y]) : undefined,
+    appIds: rows.some((item) => item.AppID !== null && item.AppID !== undefined) ? rows.map((item) => item.AppID ?? null) : undefined
   };
 };
 
@@ -179,8 +180,8 @@ function dashboardData(page, rows, params) {
     kpis.push(median, sum(rows, 'Est_Revenue'), avg(rows, 'Total_Reviews'), sum(rows, 'Total_Reviews'));
     const scatter = [...rows].sort(byNumberDesc('Total_Reviews')).slice(0, 500).map((game) => ({ x: num(game.Total_Reviews), y: num(game.Est_Revenue) }));
     const ownerGroups = rowsFromGroups(rows, (game) => num(game.Price) === 0 ? '免費遊玩' : '付費購買', (label, items) => ({ label, value: avg(items, 'Est_Owners_Mid') }));
-    const topReviews = [...rows].sort((a, b) => num(b.Total_Reviews) - num(a.Total_Reviews) || num(a.AppID) - num(b.AppID)).slice(0, rankLimit).map((game) => ({ label: game.Name, value: num(game.Total_Reviews) }));
-    const topRevenue = [...rows].sort((a, b) => num(b.Est_Revenue) - num(a.Est_Revenue) || num(a.AppID) - num(b.AppID)).slice(0, rankLimit).map((game) => ({ label: game.Name, value: num(game.Est_Revenue) }));
+    const topReviews = [...rows].sort((a, b) => num(b.Total_Reviews) - num(a.Total_Reviews) || num(a.AppID) - num(b.AppID)).slice(0, rankLimit).map((game) => ({ label: game.Name, value: num(game.Total_Reviews), AppID: game.AppID }));
+    const topRevenue = [...rows].sort((a, b) => num(b.Est_Revenue) - num(a.Est_Revenue) || num(a.AppID) - num(b.AppID)).slice(0, rankLimit).map((game) => ({ label: game.Name, value: num(game.Est_Revenue), AppID: game.AppID }));
     charts.push(
       chart('玩家評論數與預估營收關係', scatter, { type: 'scatter', wide: true, xName: '玩家評論數', yName: '預估營收（US$）' }),
       chart('免費與付費遊戲預估擁有者數比較', ownerGroups),
@@ -353,7 +354,7 @@ export async function staticApiFetch(input) {
     if (detailMatch) {
       const game = all.find((item) => num(item.AppID) === Number(detailMatch[1]));
       if (!game) return jsonResponse({ error: '找不到這款遊戲' }, 404);
-      const fields = ['AppID', 'Name', 'Release_Date', 'Release_Year', 'Price', 'Primary_Genre', 'Studio_Tier', 'Positive', 'Negative', 'Total_Reviews', 'Positive_Rate', 'Est_Owners_Mid', 'Est_Revenue', 'Windows', 'Mac', 'Linux'];
+      const fields = ['AppID', 'Name', 'Release_Date', 'Release_Year', 'Price', 'Primary_Genre', 'Genres', 'Developers', 'Publishers', 'Studio_Tier', 'Positive', 'Negative', 'Total_Reviews', 'Positive_Rate', 'Estimated_Owners', 'Est_Owners_Mid', 'Est_Revenue', 'Peak_CCU', 'Discount', 'Has_AI', 'Windows', 'Mac', 'Linux'];
       return jsonResponse(Object.fromEntries(fields.map((field) => [field, game[field]])));
     }
     const dashboardMatch = path.match(/\/api\/dashboard\/([^/]+)$/);
