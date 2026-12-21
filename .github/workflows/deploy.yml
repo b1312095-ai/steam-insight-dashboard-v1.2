@@ -20,6 +20,42 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Extract and verify public Steam dataset
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archive = Path("steam-static-data-package.zip")
+          if not archive.exists():
+              raise SystemExit("steam-static-data-package.zip is missing")
+          with ZipFile(archive) as z:
+              z.extractall(".")
+          manifest_path = Path("public/data/manifest.json")
+          if not manifest_path.exists():
+              raise SystemExit("public/data/manifest.json is missing after extraction")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          if manifest.get("recordCount") != 30624:
+              raise SystemExit("Unexpected recordCount in manifest")
+          actual_total = 0
+          for item in manifest.get("files", []):
+              path = Path("public/data") / item["file"]
+              if not path.exists():
+                  raise SystemExit(f"Missing data shard: {path}")
+              raw = path.read_bytes()
+              digest = hashlib.sha256(raw).hexdigest()
+              if digest != item["sha256"]:
+                  raise SystemExit(f"SHA-256 mismatch: {path.name}")
+              records = json.loads(raw)
+              if len(records) != item["records"]:
+                  raise SystemExit(f"Record count mismatch: {path.name}")
+              actual_total += len(records)
+          if actual_total != manifest["recordCount"]:
+              raise SystemExit(f"Expected {manifest['recordCount']} rows, found {actual_total}")
+          print(f"Verified {actual_total:,} Steam records across {len(manifest['files'])} shards.")
+          PY
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
