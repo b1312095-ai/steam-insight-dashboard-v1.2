@@ -131,3 +131,7 @@
   }
 }
 
+
+
+/* 專題報告互動修正：圖表說明與靜態資料錯誤重試 */
+.retry-btn{display:inline-block;margin-top:8px;border:0;border-radius:6px;padding:7px 11px;background:#1e5b91;color:#fff;font:12px inherit;cursor:pointer}.retry-btn:hover{background:#347db8}.info-panel{position:relative;background:#fff;border-radius:12px;width:min(560px,92vw);max-height:88vh;overflow:auto;margin:auto;padding:30px;box-shadow:0 18px 55px #10253b33}.info-panel h2{font-size:19px;color:#203a54;margin:5px 42px 9px 0}.info-description,.info-note{font-size:12px;line-height:1.8;color:#718399}.chart-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}.chart-info-grid>div{background:#f5f8fc;border:1px solid #e8eef4;border-radius:8px;padding:12px;min-width:0}.chart-info-grid small,.chart-info-grid b{display:block}.chart-info-grid small{font-size:10px;color:#8494a4;margin-bottom:7px}.chart-info-grid b{font-size:12px;color:#294660;overflow-wrap:anywhere}.info-note{padding-top:12px;border-top:1px solid #edf1f5;margin-bottom:0}@media(max-width:700px){.info-panel{padding:23px 18px}.chart-info-grid{grid-template-columns:1fr}.chart-info-grid>div{padding:10px}}

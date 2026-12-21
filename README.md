@@ -2,11 +2,14 @@
 
 本專案為學校報告展示用途，採公開網址、無須登入、`noindex`，不主動提交搜尋引擎。請注意：無登入網址並非私人存取控制，網址被轉傳後其他人仍可觀看。
 
-## 技術架構
-- 前端：React + Vite + Apache ECharts
-- API：Cloudflare Worker
-- 資料：Cloudflare D1（伺服器端查詢；不將完整主資料表傳至瀏覽器）
-- 七大分析主題：市場總覽、玩家關注度與預估營收、工作室比較、遊戲類型、跨平台、定價折扣、玩家評價
+## 目前正式架構（GitHub Pages 靜態版）
+- 網站託管：GitHub Pages，網址為 `https://b1312095-ai.github.io/steam-insight-dashboard-v1.2/`。
+- 前端：React + Vite + Apache ECharts。
+- 資料：30,624 筆遊戲資料分片存放於 `public/data/`；部署流程會先解壓資料套件，再驗證 manifest、SHA-256 與各分片筆數。
+- 查詢：`static-api.js` 在瀏覽器載入靜態資料，提供篩選、搜尋、單款明細及七大分析頁統計；目前正式頁面不依賴 Cloudflare Worker 或 D1。
+- 七大分析主題：市場總覽、玩家關注度與預估營收、工作室比較、遊戲類型、跨平台、定價折扣、玩家評價。
+
+> 下方 Cloudflare Worker／D1 步驟及 v0.x–v1.2 記錄屬於舊版開發歷史，不是目前 GitHub Pages 正式版的必要部署步驟。
 
 ## 本機開發
 ```bash
@@ -14,7 +17,7 @@ npm install
 npm run dev
 ```
 
-目前執行環境無法連線 npm registry，故尚未完成依賴安裝及 Vite production build。請在可連網的開發環境安裝套件後執行 `npm run build`。
+本機開發請先執行 `npm install`，再以 `npm run dev` 啟動預覽；部署前可執行 `npm run build` 檢查正式編譯。GitHub Actions 會在推送至 `main` 時自動完成建置與 GitHub Pages 部署。
 
 ## 匯入資料
 使用經確認的 Excel 主資料表 `Steam_PBI_主資料表`：
@@ -23,7 +26,7 @@ python scripts/export_d1.py "/path/to/Steam_PowerBI專用對齊資料集.xlsx"
 ```
 產生 `games_import.sql` 後，先匯入測試 D1，核對筆數與 KPI，再匯入正式 D1。不要把 `games_import.sql` 或原始 Excel 放入網站靜態資產目錄或公開儲存庫。
 
-## Cloudflare 部署前置
+## 舊版 Cloudflare Worker／D1 部署筆記（目前 Pages 版不需要）
 1. 建立 D1，將 `wrangler.toml` 的 `database_id` 換成實際值。
 2. 套用 `migrations/0001_schema.sql`。
 3. 透過 Wrangler 將資料匯入 D1，依 Cloudflare 當時的 SQL 大小／批次限制分批處理。
@@ -115,7 +118,7 @@ python scripts/export_d1.py "/path/to/Steam_PowerBI專用對齊資料集.xlsx"
 - 下一步需在可連線 npm registry 的環境安裝依賴，執行 `npm run build`，再進行瀏覽器及 Cloudflare D1 端到端測試。
 
 
-## v1.2 建置環境檢查
+## v1.2 建置環境檢查（歷史紀錄）
 
 執行 `npm run check:environment` 可檢查 Node.js、npm、專案依賴目錄及 npm registry DNS。
 
@@ -134,3 +137,11 @@ npm run dev
 - 新增 `npm run check:environment`。
 - 補充 npm registry 連線排查步驟。
 - 尚未完成正式 Vite build 或瀏覽器驗收。
+
+
+## 目前版本維護紀錄
+- 將頁首標籤修正為 `PROJECT REPORT`，並更新首頁資料涵蓋期間文字。
+- 將舊版後端錯誤訊息改為 GitHub Pages 靜態資料載入錯誤，加入重新載入功能。
+- 修正搜尋結果與空圖表提示中的舊後端文字。
+- 啟用每張圖表的資訊按鈕，顯示圖表形式、項目數與統計說明。
+- 目前部署仍以 GitHub Actions 的建置成功為驗證；互動細節仍應在實際瀏覽器確認。
