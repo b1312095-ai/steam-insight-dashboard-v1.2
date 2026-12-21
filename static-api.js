@@ -301,7 +301,7 @@ function dashboardData(page, rows, params) {
     const top = rows.filter((game) => num(game.Total_Reviews) >= 50)
       .sort((a, b) => num(b.Positive_Rate) - num(a.Positive_Rate) || num(b.Total_Reviews) - num(a.Total_Reviews) || num(a.AppID) - num(b.AppID))
       .slice(0, rankLimit)
-      .map((game) => ({ AppID: game.AppID, label: game.Name, genre: game.Primary_Genre, rate: game.Positive_Rate, reviews: game.Total_Reviews, price: game.Price }));
+      .map((game) => ({ AppID: game.AppID, label: game.Name, genre: game.Primary_Genre, rate: game.Positive_Rate, reviews: game.Total_Reviews, price: game.Price, Release_Date: game.Release_Date, Release_Year: game.Release_Year, Genres: game.Genres, Developers: game.Developers, Publishers: game.Publishers, Positive: game.Positive, Negative: game.Negative, Estimated_Owners: game.Estimated_Owners, Est_Owners_Mid: game.Est_Owners_Mid, Est_Revenue: game.Est_Revenue, Peak_CCU: game.Peak_CCU, Discount: game.Discount, Windows: game.Windows, Mac: game.Mac, Linux: game.Linux }));
     charts.push(
       chart('各分類平均好評率', genres.slice(0, rankLimit)),
       chart('各年度遊戲平均好評率變化', years, { type: 'line' }),
