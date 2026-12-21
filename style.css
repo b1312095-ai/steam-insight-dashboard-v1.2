@@ -180,3 +180,27 @@ button.top-tag:hover{background:#e4edf5;color:#315b7f}
 .table-wrap tbody tr.clickable-game-row:hover{background:#edf5fb}
 .game-name-link{display:inline-block;position:relative;z-index:1;min-height:28px;padding:4px 2px;font-weight:700;color:#165d96}
 .game-name-link:focus-visible{outline:2px solid #4b91c8;outline-offset:3px;border-radius:3px}
+
+/* Native expandable game cards inside the high-reputation ranking */
+.ranking-game-disclosure{min-width:230px;max-width:100%;white-space:normal}
+.ranking-game-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:#165d96;font-weight:700;min-height:30px;padding:4px 2px}
+.ranking-game-disclosure>summary::-webkit-details-marker{display:none}
+.ranking-game-disclosure>summary:after{content:'＋';font-size:11px;color:#4b91c8}
+.ranking-game-disclosure[open]>summary:after{content:'－'}
+.ranking-game-disclosure>summary small{font-size:10px;color:#7b91a5;font-weight:500;white-space:nowrap}
+.ranking-game-detail{position:relative;z-index:2;width:min(520px,78vw);margin:8px 0 12px;padding:14px;background:#fff;border:1px solid #cbddeb;border-radius:9px;box-shadow:0 8px 24px #10253b1a;text-align:left;white-space:normal}
+.ranking-detail-top{display:flex;align-items:flex-start;gap:13px}
+.ranking-detail-image{width:170px;flex:0 0 170px;min-height:80px;border-radius:6px;overflow:hidden;background:#edf2f6;display:flex;align-items:center;justify-content:center}
+.ranking-detail-image img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover}
+.ranking-detail-image-empty{padding:10px;text-align:center;font-size:10px;color:#7c8fa1}
+.ranking-detail-heading{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ranking-detail-heading>b{font-size:13px;color:#213b54;line-height:1.5}
+.ranking-detail-heading>span{font-size:10px;color:#8292a2}
+.ranking-detail-heading>a{font-size:10px;color:#1e5b91;text-decoration:none;font-weight:700}
+.ranking-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
+.ranking-detail-grid>div{min-width:0;background:#f5f8fb;border-radius:5px;padding:8px}
+.ranking-detail-grid small,.ranking-detail-grid b{display:block}
+.ranking-detail-grid small{font-size:9px;color:#7f91a2;margin-bottom:4px}
+.ranking-detail-grid b{font-size:10px;line-height:1.5;color:#304a63;overflow-wrap:anywhere}
+.ranking-detail-note{font-size:9px;color:#8494a4;margin:10px 0 0;line-height:1.5}
+@media(max-width:700px){.ranking-game-disclosure{min-width:190px}.ranking-game-detail{width:min(430px,82vw);padding:10px}.ranking-detail-image{width:125px;flex-basis:125px}.ranking-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
