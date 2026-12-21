@@ -11,6 +11,11 @@
 
 > 下方 Cloudflare Worker／D1 步驟及 v0.x–v1.2 記錄屬於舊版開發歷史，不是目前 GitHub Pages 正式版的必要部署步驟。
 
+## v1.3 互動功能更新
+- `PROJECT REPORT` 已改為可點擊的專案報告視窗，提供七個分析主題導覽與資料／統計解說。
+- 遊戲搜尋結果顯示 Steam 封面縮圖；點選遊戲可開啟詳細資料框並連結 Steam 商店頁。
+- 玩家評論數及預估營收排行榜圖表支援點選遊戲，封面圖片由 Steam CDN 即時載入並提供備援來源。
+
 ## 本機開發
 ```bash
 npm install
@@ -49,7 +54,7 @@ python scripts/export_d1.py "/path/to/Steam_PowerBI專用對齊資料集.xlsx"
 - 七頁部分圖表仍需補齊規格細節（例如 100% 堆疊圖、排序控制、排行榜切換及圖表選取連動）。
 - API 搜尋與單款明細介面已建立，仍需正式環境端對端測試。
 - PNG 與彙總 CSV 匯出介面已加入，仍需瀏覽器實測。
-- Kaggle 頁面標示 MIT 不代表 Steam/Steam Spy 上游資料或遊戲封面圖片自動取得同等授權。封面圖片暫不啟用；公開部署前需完成資料授權風險確認。
+- Kaggle 頁面標示 MIT 不代表 Steam/Steam Spy 上游資料或遊戲封面圖片自動取得同等授權。封面圖片由 Steam 官方 CDN 即時載入；Steam／Steam Spy 上游資料與遊戲圖片權利仍需獨立確認，封面顯示不代表取得圖片再散布授權。
 - 不提供完整 Excel、JSON、逐筆明細 CSV 或可拼回完整資料集的匯出。
 
 ## v0.4 前端功能進度
