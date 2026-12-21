@@ -1,0 +1,14 @@
+﻿name = "steam-game-dashboard"
+main = "worker/index.js"
+compatibility_date = "2026-12-17"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "steam-games"
+database_id = "5231ac08-55b1-49f8-84bb-b92d9234b199"
+migrations_dir = "migrations"
+
