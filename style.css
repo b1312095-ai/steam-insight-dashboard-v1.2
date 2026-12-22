@@ -219,7 +219,7 @@ button.top-tag:hover{background:#e4edf5;color:#315b7f}
 .filter-options{overflow:auto;padding:5px 0}
 .filter-option{display:flex!important;align-items:center;gap:8px;padding:8px 10px;margin:0;color:#40576e!important;font-size:11px!important;cursor:pointer}
 .filter-option:hover{background:#f1f6fa}
-.filter-option input{width:15px;height:15px;margin:0;accent-color:#1e5b91;flex:0 0 auto}
+.filter-option{width:100%;border:0;background:#fff;text-align:left;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.filter-option.selected{background:#eef5fb;color:#174f7e!important}.filter-check{width:17px;height:17px;flex:0 0 17px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #b9c9d8;border-radius:4px;color:#fff;background:#fff;font-size:12px;font-weight:700}.filter-option.selected .filter-check{background:#1e5b91;border-color:#1e5b91}
 .filter-option span{margin:0!important;color:inherit!important;font-size:11px!important}
 @media(max-width:700px){.filter-menu{min-width:0;width:max(100%,190px);max-height:250px}.filter-picker>summary{min-height:42px}}
 
