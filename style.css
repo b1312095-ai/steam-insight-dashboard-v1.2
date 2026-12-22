@@ -222,3 +222,25 @@ button.top-tag:hover{background:#e4edf5;color:#315b7f}
 .filter-option input{width:15px;height:15px;margin:0;accent-color:#1e5b91;flex:0 0 auto}
 .filter-option span{margin:0!important;color:inherit!important;font-size:11px!important}
 @media(max-width:700px){.filter-menu{min-width:0;width:max(100%,190px);max-height:250px}.filter-picker>summary{min-height:42px}}
+
+/* Active filter chips and clear loading/empty chart states */
+.active-filter-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e5edf4;border-radius:9px;padding:11px 14px;margin:0 0 8px}
+.active-filter-heading{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.active-filter-heading b{font-size:11px;color:#526b83}
+.active-filter-heading>span{font-size:10px;color:#94a2b0}
+.active-filter-chips{display:flex;align-items:center;gap:6px;flex:1;flex-wrap:wrap;min-width:120px}
+.active-filter-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;border:1px solid #cfe0ee;background:#f1f7fc;color:#315b7e;border-radius:20px;padding:5px 9px;font:11px inherit;cursor:pointer}
+.active-filter-chip span{overflow-wrap:anywhere}
+.active-filter-chip b{font-size:14px;line-height:1;color:#6d8ba5}
+.active-filter-chip:hover{background:#e5f0f8;border-color:#9dbbd3}
+.active-filter-empty{font-size:11px;color:#99a6b3}
+.active-filter-reset{border:0;background:transparent;color:#1e5b91;font:600 11px inherit;cursor:pointer;white-space:nowrap;padding:5px}
+.result-status{font-size:10px;color:#7890a5;background:#edf3f8;padding:3px 7px;border-radius:12px}
+.chart-unit{display:inline-block;margin-left:6px;color:#5d7f9e;font-weight:600}
+.chart-state{grid-column:1/-1;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#fff;border:1px dashed #cbd8e3;border-radius:10px;padding:35px;text-align:center;color:#526b83}
+.chart-state b{font-size:14px;color:#314c67}
+.chart-state small{font-size:11px;color:#8a9aaa;line-height:1.7}
+.chart-no-data button{margin-top:5px;border:0;border-radius:6px;background:#1e5b91;color:white;padding:8px 13px;font:12px inherit;cursor:pointer}
+.chart-spinner{width:25px;height:25px;border:3px solid #dce8f2;border-top-color:#1e5b91;border-radius:50%;animation:steam-spin .8s linear infinite}
+@keyframes steam-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.active-filter-panel{align-items:flex-start;padding:10px}.active-filter-heading{width:100%;justify-content:space-between}.active-filter-chips{width:100%;flex-basis:100%}.active-filter-reset{margin-left:auto}.chart-state{min-height:190px;padding:25px 15px}}
