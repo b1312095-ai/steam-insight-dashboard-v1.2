@@ -204,3 +204,21 @@ button.top-tag:hover{background:#e4edf5;color:#315b7f}
 .ranking-detail-grid b{font-size:10px;line-height:1.5;color:#304a63;overflow-wrap:anywhere}
 .ranking-detail-note{font-size:9px;color:#8494a4;margin:10px 0 0;line-height:1.5}
 @media(max-width:700px){.ranking-game-disclosure{min-width:190px}.ranking-game-detail{width:min(430px,82vw);padding:10px}.ranking-detail-image{width:125px;flex-basis:125px}.ranking-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Touch-friendly multi-select filter dropdown */
+.filter-picker{position:relative}
+.filter-picker>summary{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #dfe7ee;border-radius:6px;background:#fff;color:#263b50;font-size:12px;cursor:pointer;list-style:none}
+.filter-picker>summary::-webkit-details-marker{display:none}
+.filter-picker[open]>summary{border-color:#6b9fc9;box-shadow:0 0 0 2px #4b91c81a}
+.filter-picker>summary>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filter-chevron{color:#718399;font-size:15px;flex:0 0 auto}
+.filter-menu{position:absolute;z-index:30;top:calc(100% + 5px);left:0;right:0;min-width:220px;max-height:280px;display:flex;flex-direction:column;background:#fff;border:1px solid #dce6ef;border-radius:8px;box-shadow:0 10px 28px #17324d24;overflow:hidden}
+.filter-menu-actions{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #edf1f5;background:#f8fafc}
+.filter-menu-actions button{border:0;background:transparent;color:#1e5b91;font:600 11px inherit;cursor:pointer;padding:4px}
+.filter-menu-actions small{color:#8a9aaa;font-size:10px}
+.filter-options{overflow:auto;padding:5px 0}
+.filter-option{display:flex!important;align-items:center;gap:8px;padding:8px 10px;margin:0;color:#40576e!important;font-size:11px!important;cursor:pointer}
+.filter-option:hover{background:#f1f6fa}
+.filter-option input{width:15px;height:15px;margin:0;accent-color:#1e5b91;flex:0 0 auto}
+.filter-option span{margin:0!important;color:inherit!important;font-size:11px!important}
+@media(max-width:700px){.filter-menu{min-width:0;width:max(100%,190px);max-height:250px}.filter-picker>summary{min-height:42px}}
